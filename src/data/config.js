@@ -4,8 +4,8 @@
  */
 export const APOLOGY_CONFIG = {
   // Thông tin cơ bản
-  partnerName: 'Em bé',
-  myName: 'Anh',
+  partnerName: 'Yêu già',
+  myName: 'Anh đệp trai',
   waitingTimerPrefix: 'Thời gian anh đang đứng chờ dưới trọ',
 
   // Nhạc nền (thay bằng link .mp3 hoặc đường dẫn file trong thư mục public/audio/)
@@ -58,59 +58,88 @@ export const APOLOGY_CONFIG = {
 
   // Màn hình 1: Phá băng
   screen1: {
-    badge: 'Thông báo khẩn · Cách em < 20m',
+    badge: 'Thông báo khẩn · Cách yêu già < 20m',
     warningMessage:
-      'Cảnh báo: Có một tên ngốc đang đứng cách em chưa tới 20 mét và rất cần được nói chuyện.',
+      'Cảnh báo: Có một tên ngốc đang đứng cách em chưa tới 20 mét và rất cần được gặp yêu già.',
     subNote:
-      'Hắn đang cầm đồ em thích và chuẩn bị sẵn tinh thần nhận hết lỗi rồi.',
+      'Yêu già có muốn nghe hắn nói honggg',
     ctaButton: 'Xem hắn định nói gì',
   },
 
   // Màn hình 2: Góc xả giận
   screen2: {
     badge: 'Góc xả giận',
-    title: 'Cho anh biết em đang giận mức nào đã nhé',
+    title: 'Để xem yêu già giận đến mức độ nào!!',
     sliderLabel: 'Thang đo độ giận',
     defaultAngerLevel: 50,
     angerMilestones: [
       {
         min: 1,
-        max: 25,
+        max: 33,
+        image: '/images/anger-1.png',
         emoji: '🥺',
         label: 'Hơi dỗi nhẹ',
-        description: 'Vẫn còn thương một xíu, nói chuyện tử tế là nguôi liền.',
+        description: 'Vẫn còn thương một xíu, xin lỗi đàng quàng là nguôi liền.',
       },
       {
-        min: 26,
-        max: 55,
-        emoji: '😠',
-        label: 'Đang khá bực mình',
-        description: 'Đứng dưới đó tự kiểm điểm lại bản thân đi nhé.',
-      },
-      {
-        min: 56,
-        max: 80,
+        min: 34,
+        max: 67,
+        image: '/images/anger-2.png',
         emoji: '😤',
         label: 'Giận lắm rồi đấy',
-        description: 'Trà sữa cũng chưa chắc dỗ nổi lúc này đâu nha!',
+        description: '10 nháy may ra hết giậnnnn!',
       },
       {
-        min: 81,
+        min: 68,
         max: 100,
+        image: '/images/anger-3.png',
         emoji: '🌋',
         label: 'Muốn đuổi về ngay lập tức',
-        description: 'Báo động đỏ! Đề nghị thành khẩn hết mức có thể.',
+        description: 'SOS!! Cảnh bảo có động đấttt',
       },
     ],
     punchSection: {
       label: 'Nút xả stress',
-      buttonText: 'Bấm để đấm cho bõ tức',
+      buttonText: 'Bấm để đấm chả cho bõ tức',
       emptyCounterText: 'Chưa đấm cái nào — cứ mạnh tay lên em nhé',
-      counterTemplate: 'Đã đấm {count} cái - Đỡ tức hơn chưa?',
+      counterTemplate: 'Đã đấm {count} cái - Đỡ tức hơn chưa yêu già?',
       hitWords: ['Bốp!', 'Ui da!', 'Chát!', 'Đau quá!', 'Anh xin lỗi!'],
+      hitIcons: ['👊', '💥', '💢', '⭐', '💫'],
     },
     ctaButton: 'Tiếp tục',
   },
+
+  // 4 cấp độ khuôn mặt khi bấm nút xả stress (Màn hình 2)
+  punchStages: [
+    {
+      level: 1,
+      min: 0,
+      max: 0,
+      image: '/images/punch-1.png',
+      status: 'Yêu già chắc ko nỡ ra tay đâu...',
+    },
+    {
+      level: 2,
+      min: 1,
+      max: 5,
+      image: '/images/punch-2.png',
+      status: 'Ái da, hẹ hẹ chưa xi nhê!',
+    },
+    {
+      level: 3,
+      min: 6,
+      max: 15,
+      image: '/images/punch-3.png',
+      status: 'Omgg a biết lõi gòi, yêu đừng đánh nữaaa...',
+    },
+    {
+      level: 4,
+      min: 16,
+      max: Infinity,
+      image: '/images/punch-4.png',
+      status: 'Tàn tạ luôn gòi !yêu già thật độc ácccc!',
+    },
+  ],
 
   // Màn hình 3: Lời xin lỗi (Tông nghiêm túc, tối giản - 3 thẻ)
   screen3: {
@@ -126,23 +155,23 @@ export const APOLOGY_CONFIG = {
       category: 'Nhận lỗi thẳng thắn',
       title: 'Lỗi này là ở anh.',
       content:
-        'Anh không muốn tìm lý do hay biện minh cho bản thân nữa. Trong chuyện vừa rồi, cách anh cư xử và nói chuyện đã hoàn toàn sai, thiếu sự tinh tế và vội vàng. Anh thật lòng xin lỗi em.',
+        'Yêu già, anh xin lỗi yêu già, mấy ngày qua có hơi nóng tính và làm yêu già phải tổn thương',
     },
     {
       id: 'card-2',
       stepLabel: '02 / 03',
-      category: 'Cảm xúc của em',
-      title: 'Anh hiểu em đã rất buồn và tủi thân.',
+      category: 'Cảm xúc của yêu',
+      title: 'Anh hiểu yêu già đã rất buồn và tủi thân.',
       content:
-        'Khi ở trong vị trí của em, việc bị người mình thương làm tổn thương thực sự rất khó chịu. Em có hoàn toàn lý do để giận, và anh không hề xem nhẹ cảm xúc lúc này của em.',
+        'A biết a làm vậy sẽ gây tổn thương đến yêu già, nhưng a cũng chỉ muốn yêu già hiểu anh thêm một chútt, yêu già tha lỗi cho anh nha',
     },
     {
       id: 'card-3',
       stepLabel: '03 / 03',
       category: 'Cam kết của anh',
-      title: 'Anh sẽ thay đổi từ những điều cụ thể.',
+      title: 'Từ nay nha',
       content:
-        'Từ nay, mỗi khi hai đứa bất đồng, anh sẽ dừng lại hít thở và lắng nghe em nói hết trước khi phản ứng. Anh sẽ đặt cảm xúc của em lên trước cái tôi của mình, không để em phải ấm ức một mình nữa.',
+        'Từ nay, a không có cái kiểu thử lòng với lại sẽ nhường nhịn yêu như xưa mò, nhưng mà cũng mong yêu già hạn chế gậy sự đấm nhau lại hể. Anh thương em nhất',
     },
   ],
 
@@ -150,23 +179,23 @@ export const APOLOGY_CONFIG = {
   screen4: {
     badge: 'Ngoài đời thực',
     messageTemplate:
-      'Anh không giỏi nói qua tin nhắn, anh đang đứng ở dưới trọ rồi. Trên tay anh có {treat}, nó sắp nguội/tan đá rồi đó.',
+      'Yêu già nấu ăn xong chưa, a đói bụng qué điii',
     vouchersHeading: 'Phiếu phạt / Yêu cầu chuộc lỗi',
-    vouchersSubheading: 'Em có thể chọn 1 hoặc nhiều phiếu, anh chấp hành hết.',
+    vouchersSubheading: 'Yêu già chọn đi hen, a sẵn lòng gòi',
     primaryAction: 'Chờ xíu em xuống ngay',
-    secondaryAction: 'Để đồ ở cổng đi, chưa muốn gặp đâu',
+    secondaryAction: 'Về điii đồ đáng ghétttt',
     confirmations: {
       coming_down: {
-        title: 'Anh thấy rồi, anh đứng ngay đây đợi em.',
+        title: 'Hẹ hẹ yêu hết giận ròi, anh đứng đây đợi yêu.',
         message:
-          'Em cứ từ từ xuống thôi, không cần vội đâu. Anh cầm sẵn đồ và đứng ngay chỗ quen thuộc đợi em nhé.',
+          'Yêu già xuống với anhhhhhhhhhhhh',
         badge: 'Đang chờ em xuống',
       },
       leave_at_gate: {
-        title: 'Ok anh để cẩn thận ở cổng rồi về ngay, nhớ lấy vào ăn nha.',
+        title: 'Ok yêu già',
         message:
-          'Anh tôn trọng không gian của em. Khi nào em thấy thoải mái hơn thì nhắn cho anh một tiếng nhé. Đừng bỏ bữa nha em.',
-        badge: 'Đã gửi đồ cẩn thận ở cổng',
+          'Tủi thân qué điiii',
+        badge: 'Thui a về đây',
       },
     },
   },
@@ -175,8 +204,8 @@ export const APOLOGY_CONFIG = {
   punishmentVouchers: [
     {
       id: 'voucher-1',
-      title: '1 chầu ăn tự chọn',
-      description: 'Em thích ăn gì cứ chỉ, anh đưa đi và bao trọn gói.',
+      title: '1 chầu buffe tự chọn',
+      description: 'Chọn thoải mái đi già',
       tag: 'Vô thời hạn',
     },
     {
@@ -187,14 +216,14 @@ export const APOLOGY_CONFIG = {
     },
     {
       id: 'voucher-3',
-      title: '1 ly trà sữa full topping',
-      description: 'Thèm lúc nào ship ngay lúc đó, đúng quán em mê.',
-      tag: 'Giao tận nơi',
+      title: 'đêm nay a tuyệt lắm',
+      description: 'Thức tỉnh sư tử trong người anh vào tối nay',
+      tag: 'Chiến thâu đêm',
     },
     {
       id: 'voucher-4',
-      title: '1 buổi đi dạo & nghe em xả hết lòng',
-      description: 'Không điện thoại, chỉ lắng nghe em nói chuyện.',
+      title: '1 buổi ăn đấm trọn gói',
+      description: 'Đấm khi nào yêu mỏi tay thì thoi.',
       tag: 'Bất cứ khi nào',
     },
   ],

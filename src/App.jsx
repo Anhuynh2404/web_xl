@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { APOLOGY_CONFIG } from './data/config';
-import { ProgressBar } from './components/ProgressBar';
 import { WaitingTimer } from './components/WaitingTimer';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { Step1Intro } from './components/steps/Step1Intro';
 import { Step2Venting, getAngerMilestone } from './components/steps/Step2Venting';
 import { Step3Apology } from './components/steps/Step3Apology';
@@ -17,7 +17,7 @@ const TOTAL_STEPS = 4;
 
 const stepVariants = {
   enter: (direction) => ({
-    x: direction > 0 ? 32 : -32,
+    x: direction > 0 ? 28 : -28,
     opacity: 0,
   }),
   center: {
@@ -25,7 +25,7 @@ const stepVariants = {
     opacity: 1,
   },
   exit: (direction) => ({
-    x: direction > 0 ? -32 : 32,
+    x: direction > 0 ? -28 : 28,
     opacity: 0,
   }),
 };
@@ -43,7 +43,7 @@ export default function App() {
   const [selectedVouchers, setSelectedVouchers] = useState([]);
   const [finalChoice, setFinalChoice] = useState(null);
 
-  // Cờ chống gửi trùng thông báo khi quay lại bước cũ
+  // Cờ chống gửi trùng thông báo
   const hasNotifiedOpenRef = useRef(false);
   const lastVentingSnapshotRef = useRef(null);
   const hasNotifiedFinalRef = useRef(false);
@@ -103,7 +103,6 @@ export default function App() {
   const goToStep = (nextStep) => {
     if (nextStep < 1 || nextStep > TOTAL_STEPS || nextStep === step) return;
 
-    // Nếu người dùng rời Màn hình 2 sang bước tiếp theo bằng bất kỳ cách nào
     if (step === 2 && nextStep > 2) {
       triggerStep2Notification();
     }
@@ -131,11 +130,10 @@ export default function App() {
     setPunchCount((prev) => prev + 1);
   };
 
+  // Chỉ cho phép chọn 1 trong 4 phiếu phạt
   const handleToggleVoucher = (voucherId) => {
     setSelectedVouchers((prev) =>
-      prev.includes(voucherId)
-        ? prev.filter((id) => id !== voucherId)
-        : [...prev, voucherId]
+      prev.includes(voucherId) ? [] : [voucherId]
     );
   };
 
@@ -156,12 +154,8 @@ export default function App() {
     }
   };
 
-  const currentStepMeta = APOLOGY_CONFIG.steps[step - 1] ?? {
-    shortTitle: `Bước ${step}`,
-  };
-
   return (
-    <div className="min-h-screen min-h-[100dvh] h-screen h-[100dvh] w-full overflow-x-hidden flex items-center justify-center bg-[#F4EFE6]">
+    <div className="h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-[#F4EFE6]">
       {/* Phần tử audio chạy xuyên suốt các bước, chỉ phát khi người dùng chủ động bật */}
       <audio
         ref={audioRef}
@@ -172,20 +166,13 @@ export default function App() {
         onPlay={() => setIsMusicPlaying(true)}
       />
 
-      {/* Khung Mobile-first căn giữa tối đa max-w-md, cao trọn vẹn 100dvh */}
-      <div className="relative w-full max-w-md h-screen h-[100dvh] bg-[#FDFBF7] text-[#2D2A26] flex flex-col overflow-hidden sm:border-x sm:border-[#E8DFD2] sm:shadow-[0_12px_48px_rgba(45,42,38,0.08)]">
-        {/* Thanh tiến trình nhỏ trên cùng */}
-        <ProgressBar
-          currentStep={step}
-          totalSteps={TOTAL_STEPS}
-          stepTitle={currentStepMeta.shortTitle}
-          isMusicPlaying={isMusicPlaying}
-          onToggleMusic={handleToggleMusic}
-          onBack={() => goToStep(step - 1)}
-        />
+      {/* Khung Mobile-first căn giữa tối đa max-w-md, vừa khít 100dvh không cuộn trang ngoài */}
+      <div className="relative w-full max-w-md h-screen h-[100dvh] overflow-hidden flex flex-col justify-between bg-[#FDFBF7] text-[#2D2A26] pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] px-4 sm:border-x sm:border-[#E8DFD2] sm:shadow-[0_18px_56px_rgba(45,42,38,0.1)]">
+        {/* Nền màu nước pastel dịu nhẹ chuyển sắc theo từng bước */}
+        <AmbientBackdrop step={step} />
 
-        {/* Khu vực nội dung 4 bước có hiệu ứng chuyển mượt */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden soft-scroll px-5 pt-4 pb-3 flex flex-col">
+        {/* Khu vực nội dung 4 bước vừa khít 1 màn hình (bắt đầu ngay từ đỉnh, không header) */}
+        <main className="relative z-10 flex-1 min-h-0 flex flex-col overflow-hidden">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.section
               key={step}
@@ -194,8 +181,8 @@ export default function App() {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="flex-1 flex flex-col"
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="flex-1 min-h-0 flex flex-col justify-between overflow-hidden"
             >
               {step === 1 && (
                 <Step1Intro
@@ -235,10 +222,12 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        {/* Bộ đếm thời gian chạy ngầm liên tục ở góc dưới màn hình */}
+        {/* Bộ đếm thời gian gọn gàng ở đáy khung (kèm nút tắt nhạc nhỏ nếu đang bật ở bước 2–4) */}
         <WaitingTimer
           label={APOLOGY_CONFIG.waitingTimerPrefix}
           elapsedSeconds={elapsedSeconds}
+          showQuickMute={step > 1 && isMusicPlaying}
+          onToggleMusic={handleToggleMusic}
         />
       </div>
     </div>

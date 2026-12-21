@@ -39,6 +39,43 @@
   }
 }
 
+/* Warm dot-journal subtle paper texture */
+.paper-dots {
+  background-image: radial-gradient(rgba(217, 119, 119, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Soft glossy shimmer sweep for primary CTA buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmerSweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
 /* Custom subtle scrollbar for mobile content container */
 .soft-scroll::-webkit-scrollbar {
   width: 4px;
@@ -62,6 +99,8 @@
   border-radius: 9999px;
   outline: none;
   cursor: pointer;
+  --thumb-color: #D97777;
+  --thumb-glow: rgba(217, 119, 119, 0.36);
 }
 
 .anger-slider::-webkit-slider-thumb {
@@ -71,14 +110,15 @@
   height: 30px;
   border-radius: 9999px;
   background: #FDFBF7;
-  border: 3px solid #D97777;
-  box-shadow: 0 3px 10px rgba(217, 119, 119, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 3.5px solid var(--thumb-color);
+  box-shadow: 0 3px 12px var(--thumb-glow);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.2s ease;
 }
 
-.anger-slider::-webkit-slider-thumb:active {
-  transform: scale(1.12);
-  box-shadow: 0 4px 14px rgba(217, 119, 119, 0.5);
+.anger-slider:active::-webkit-slider-thumb,
+.anger-slider.is-dragging::-webkit-slider-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 5px 18px var(--thumb-glow);
 }
 
 .anger-slider::-moz-range-thumb {
@@ -86,7 +126,13 @@
   height: 30px;
   border-radius: 9999px;
   background: #FDFBF7;
-  border: 3px solid #D97777;
-  box-shadow: 0 3px 10px rgba(217, 119, 119, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 3.5px solid var(--thumb-color);
+  box-shadow: 0 3px 12px var(--thumb-glow);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.2s ease;
+}
+
+.anger-slider:active::-moz-range-thumb,
+.anger-slider.is-dragging::-moz-range-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 5px 18px var(--thumb-glow);
 }
