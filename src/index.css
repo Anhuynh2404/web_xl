@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDFBF7;
+  --color-cream-soft: #F5EFE6;
+  --color-cream-border: #EAE2D6;
+  --color-ink: #2D2A26;
+  --color-ink-muted: #726A60;
+  --color-accent: #D97777;
+  --color-accent-hover: #C66363;
+  --color-accent-soft: #F8E8E8;
+
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Quicksand", "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button,
+  input[type="range"] {
+    touch-action: manipulation;
+  }
+}
+
+/* Custom subtle scrollbar for mobile content container */
+.soft-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(114, 106, 96, 0.22);
+  border-radius: 9999px;
+}
+
+/* Warm tactile range slider for Screen 2 (comfortable mobile thumb) */
+.anger-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.anger-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #FDFBF7;
+  border: 3px solid #D97777;
+  box-shadow: 0 3px 10px rgba(217, 119, 119, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.anger-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(217, 119, 119, 0.5);
+}
+
+.anger-slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #FDFBF7;
+  border: 3px solid #D97777;
+  box-shadow: 0 3px 10px rgba(217, 119, 119, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
